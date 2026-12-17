@@ -1,5 +1,35 @@
 # Changelog
 
+## 5.15.1 — the gate becomes a command, and the first real pilot (2026-12-17)
+
+Everything merged on `main` after the `v5.15.0` tag (11 commits,
+`v5.15.0..c804b44`). The detailed notes were written under the 5.15.0
+heading below while that section was still open — "The gate becomes a
+command" and "Pilot — what the first real run broke" describe this release.
+
+- **`maestro-check`**: the quality gate as commands with exit codes and one
+  JSON verdict (secrets, typecheck, lint, `rtl-lint`, `boundaries`, tests on
+  the changed paths, Arabic font metrics); the gate skills and the reviewers
+  read the verdict, and tests run at every commit.
+- **`rtl-lint`**: the structural rules of `01-rtl-i18n` as a linter.
+- **Architecture the tool enforces**: scaffold poses a dependency-cruiser /
+  `import_lint` boundary config, checked at commit.
+- **Design review** owns the KSA layer and the Arabic device proof, and
+  delegates taste.
+- The three audits fork their context; one-page model policy;
+  `platform-watch.md`.
+- **Pilot 5.15.0** (`docs/PILOT-5.15.0.md`): the first real `/sdlc auto`,
+  end to end, and the fixes for the places it broke — protected
+  `.claude/settings.json` (`maestro-settings`), the self-blocking deny list,
+  `pipefail` hiding the `ar` locale, `node_modules` walked, branch scope
+  guessed `main`, auto mode ending the turn on a narrated next step, Expo
+  Router's `app/` in the boundary config.
+- Closes the cold review of the second wave (quality, core, web).
+- **CI green again**: `fleet-apply.sh --list` demanded the `claude` CLI
+  although it runs nothing, so the suite was red on every runner (both
+  required checks) since 2026-10-23 while passing on a developer machine.
+  `--list` no longer needs it; a test runs it with `claude` off the PATH.
+
 ## 5.15.0 — unreleased (audit 5.14.0 fixes)
 
 An independent deep pass (`docs/AUDIT-5.14.0.md`, 70 findings, every H
