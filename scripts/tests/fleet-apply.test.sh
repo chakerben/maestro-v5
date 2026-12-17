@@ -14,6 +14,9 @@ printf '{}\n' > "$T/none/.claude/settings.json"
 printf '{"enabledPlugins":{"maestro-core@maestro":true}}\n' > "$T/.maestro-v4-backup-x/.claude/settings.json"
 L=$(PROJECTS_ROOT="$T" bash scripts/fleet-apply.sh --list)
 check "list finds p1, p2 and the gwt worktree only" '[ "$(echo "$L" | grep -c "/p[12]")" = 3 ] && echo "$L" | grep -q "/.worktrees/p1/feat-x" && ! echo "$L" | grep -q "/none" && ! echo "$L" | grep -q backup'
+# --list runs nothing, so it must work on a machine without the claude CLI (CI runners).
+NOCLAUDE=$(printf '%s' "$PATH" | tr ':' '\n' | while IFS= read -r d; do [ -x "$d/claude" ] || printf '%s\n' "$d"; done | paste -sd: -)
+check "list works without the claude CLI on PATH" 'PATH="$NOCLAUDE" PROJECTS_ROOT="$T" bash scripts/fleet-apply.sh --list | grep -q "/p1"'
 PROJECTS_ROOT="$T" bash scripts/fleet-apply.sh --settings --dry-run --all >/dev/null
 check "dry-run writes nothing" '! [ -f "$T/p2/.claude/settings.json" ] && [ "$(grep -c "rm -rf" "$T/p1/.claude/settings.json")" = 1 ]'
 O=$(PROJECTS_ROOT="$T" bash scripts/fleet-apply.sh --settings --all)
