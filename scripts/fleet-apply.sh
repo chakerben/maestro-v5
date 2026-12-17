@@ -72,7 +72,9 @@ err()  { echo -e "  ${R}❌ $1${N}"; }
 act()  { if [ "$DRY_RUN" = "1" ]; then echo -e "  ${B}[dry-run] $1${N}"; else echo -e "  ${B}→ $1${N}"; fi; }
 
 command -v python3 >/dev/null || { err "python3 requis"; exit 1; }
-if [ "$DO_DOCTOR$DO_SCAFFOLD" != "00" ] && [ "$DRY_RUN" = "0" ]; then
+# --list ne lance rien : il ne doit pas exiger la CLI (absente des runners CI,
+# où `--list` sortait en erreur et rendait la suite rouge depuis le 2026-10-23).
+if [ "$DO_DOCTOR$DO_SCAFFOLD" != "00" ] && [ "$DRY_RUN" = "0" ] && [ "$LIST_ONLY" = "0" ]; then
   command -v claude >/dev/null || { err "claude CLI introuvable (requis pour --doctor/--scaffold)"; exit 1; }
 fi
 
